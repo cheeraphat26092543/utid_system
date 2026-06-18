@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# ป้องกันการเข้าถึงไฟล์และโฟลเดอร์ที่อยู่ด้านใน
+RewriteRule ^(app|config|storage) - [F,L]
+
+# ถ้าไฟล์หรือโฟลเดอร์ที่มีอยู่จริง ให้ข้ามไป (ใช้ assets โดยตรง)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# ส่งทุก request ไปที่ index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
